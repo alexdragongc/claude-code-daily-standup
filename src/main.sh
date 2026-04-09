@@ -58,6 +58,7 @@ Github activity, and write the standup report for that day.
 
 - For reviews: "reviewed #1, #2, #3"
 - For PR: "<pr link>:fixed a bug causing the app to crash when <condition>..."
+- For PR: do not link the issue that they're closing, only the PR itself.
 - For others: "Misc: triaged bug issues related to <feature>..."
 
 
