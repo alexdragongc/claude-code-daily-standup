@@ -7,8 +7,6 @@ set -uo pipefail
 
 WORK_DIR="$(git rev-parse --show-toplevel)"
 
-echo "WORK_DIR: $WORK_DIR"
-
 if [ -f "$WORK_DIR/.env" ]; then
 	set -a
 	# shellcheck source=../.env
