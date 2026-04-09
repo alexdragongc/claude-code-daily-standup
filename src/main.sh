@@ -64,25 +64,27 @@ Github activity, and write the standup report for that day.
 ## Formatting
 
 - The target platform to post the report is Slack.
-- Slack Markdown Links work in the following way: <http://someurl|like this>
+- Slack does support markdown links, so you can use them directly in the output.
+- If I worked yesterday, use "Yesterday" as the title.
+- If I didn't work yesterday, use the name of the last day I worked as the title.
+- Only include the report, do not add any extra comment.
 
 ## Example of output format
 
----
 Good morning everyone!
 
-**Friday**
+**<yesterday> OR <Friday> depending on the last day I worked**
 
 <summary of the main effort through the day>
 
 - Worked on <feature> and opened <pr link>.
 - Tested the agent behaviors in the sandbox.
 - Reviewed <...>
+- <anything else that was done in the repository>
 
 **Today**
 
 <suggest most likely tasks for today>
----
 
 PROMPT_EOF
 } >"$PROMPT_FILE"
