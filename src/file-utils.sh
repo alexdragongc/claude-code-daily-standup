@@ -20,7 +20,7 @@
 #
 # Returns:
 #   ```
-#   /path/to/repository/tmp/claude-code-review-1716393600
+#   /path/to/repository/tmp/claude-code-review-2025-05-22_143025
 #   ```
 #
 make_local_tmp_dir() {
@@ -30,7 +30,7 @@ make_local_tmp_dir() {
 		PROJECT_ROOT=$(git rev-parse --show-toplevel)
 	fi
 
-	tmp_dir="${PROJECT_ROOT}/tmp/$1-$(date +%s)"
+	tmp_dir="${PROJECT_ROOT}/tmp/$1-$(date +%Y-%m-%d_%H%M%S)"
 	mkdir -p "$tmp_dir"
 
 	echo "$tmp_dir"
@@ -56,7 +56,7 @@ make_local_tmp_dir() {
 #
 # Returns:
 #   ```bash
-#   /path/to/repository/tmp/claude-code-review-1716393600/claude-output.md
+#   /path/to/repository/tmp/claude-code-review-2025-05-22_143025/claude-output.md
 #   ```
 #
 make_local_tmp_output_file() {
