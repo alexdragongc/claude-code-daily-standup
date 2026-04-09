@@ -73,18 +73,31 @@ Github activity, and write the standup report for that day.
 
 Good morning everyone!
 
-**<yesterday> OR <Friday> depending on the last day I worked**
+**Yesterday**
 
-<summary of the main effort through the day>
+Focused on improving the DragonForge agent loop debugging experience and testing the agent workflow on the sandbox clone.
 
-- Worked on <feature> and opened <pr link>.
-- Tested the agent behaviors in the sandbox.
-- Reviewed <...>
-- <anything else that was done in the repository>
+- Opened and merged [Upload the output files from agent-loop.yml's agent calls]
+  (https://github.com/DragonGC-Team/dragonForge/pull/666): added artifact
+   uploads to the agent loop workflow so agent run outputs are available for
+   debugging.
+- Tested the agent workflow end-to-end on my clone repos for DragonForge.
+- Investigated a bug where DragonForge fails to open a PR on already existing
+  branch for the target issue
+  [#660](https://github.com/DragonGC-Team/dragonForge/issues/660)
+- For that latter point, the bot's
+  [fix PR #667](https://github.com/DragonGC-Team/dragonForge/pull/667) failed to
+   address the root cause (updated its prompt instead of the workflow). Closed
+   the PR and will debug using the new artifacts.
+- Reviewed
+  [Added an actual CI](https://github.com/DragonGC-Team/dragonForge/pull/668).
+- Misc: I went ahead and deleted 30+ stale branches on DragonGC-Team/dragongc.
 
 **Today**
 
-<suggest most likely tasks for today>
+- Debug [#660](https://github.com/DragonGC-Team/dragonForge/issues/660) using
+  the agent run artifacts now available from yesterday's workflow improvement.
+- Follow up on PR #668 CI integration if needed.
 
 PROMPT_EOF
 } >"$PROMPT_FILE"
