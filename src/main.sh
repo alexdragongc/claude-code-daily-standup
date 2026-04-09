@@ -43,14 +43,54 @@ PROMPT_FILE="${OUTPUT_DIR}/claude-prompt.md"
 
 Gather my Github activity from yesterday, and write my daily standup report.
 
+If I haven't worked yesterday, determine the last day I worked based on my
+Github activity, and write the standup report for that day.
+
+## Content
+
+- When linking to issues or pull requests, use the following markdown format:
+    # [Issue or PR title](https://github.com/owner/repo/issues/123)
+- Instead of just dumping raw activity, describe the goal and intentions
+  associated with the activity.
+- Distinguish between work done by me and work done by others: I may have simply
+  merged a pull request or created an issue, but not necessarily done the work
+  myself.
+
+## Writing Style
+
+- For reviews: "reviewed #1, #2, #3"
+- For PR: "<pr link>:fixed a bug causing the app to crash when <condition>..."
+- For others: "Misc: triaged bug issues related to <feature>..."
 
 
+## Formatting
+
+- The target platform to post the report is Slack.
+- Slack Markdown Links work in the following way: <http://someurl|like this>
+
+## Example of output format
+
+---
+Good morning everyone!
+
+**Friday**
+
+<summary of the main effort through the day>
+
+- Worked on <feature> and opened <pr link>.
+- Tested the agent behaviors in the sandbox.
+- Reviewed <...>
+
+**Today**
+
+<suggest most likely tasks for today>
+---
 
 PROMPT_EOF
 } >"$PROMPT_FILE"
 
 claude -p \
-	--model sonnet \
+	--model opus \
 	--max-turns 25 \
 	<"$PROMPT_FILE" 2>&1 | tee "$OUTPUT_FILE"
 
