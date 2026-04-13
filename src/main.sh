@@ -118,3 +118,5 @@ fi
 if [ "$CLAUDE_EXIT" -ne 0 ]; then
 	exit "$CLAUDE_EXIT"
 fi
+
+printf "\n\n✅ Report saved to: %s\n" "$OUTPUT_FILE"
